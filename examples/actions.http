@@ -1,0 +1,61 @@
+@base = http://127.0.0.1:19601
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/prepare-segment
+Content-Type: application/json
+
+{
+  "key": "workbench",
+  "base_step": 0,
+  "rules": {
+    "confusions": {
+      "丼/井": 1,
+      "每/梅": 2
+    },
+    "mismatch": 12,
+    "margin": 3,
+    "threshold": 5
+  },
+  "upserts": [
+    {
+      "id": "meiji-ink",
+      "label": "井梅工房铜绿底款",
+      "facts": {
+        "mark": "井梅",
+        "workshop": "well-plum",
+        "from_year": 1870,
+        "to_year": 1924,
+        "glaze": "green"
+      }
+    },
+    {
+      "id": "misc-sign",
+      "label": "井毎铜绿试印",
+      "facts": {
+        "mark": "井毎",
+        "workshop": "daily-trial",
+        "from_year": 1820,
+        "to_year": 1851,
+        "glaze": "green"
+      }
+    },
+    {
+      "id": "blue-series",
+      "label": "井梅钴蓝系列",
+      "facts": {
+        "mark": "井梅",
+        "workshop": "well-plum",
+        "from_year": 1890,
+        "to_year": 1930,
+        "glaze": "blue"
+      }
+    }
+  ]
+}

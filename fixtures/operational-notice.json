@@ -1,0 +1,10 @@
+{
+  "key": "workbench",
+  "step": 1,
+  "target": "meiji-ink",
+  "sequence": 1,
+  "begin": 140,
+  "until": 170,
+  "mode": "contested",
+  "reason": "operator placed a temporary hold"
+}

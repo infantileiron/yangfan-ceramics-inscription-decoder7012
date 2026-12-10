@@ -1,0 +1,424 @@
+[
+  {
+    "action": "prepare-segment",
+    "data": {
+      "key": "workbench",
+      "base_step": 0,
+      "rules": {
+        "confusions": {
+          "丼/井": 1,
+          "每/梅": 2
+        },
+        "mismatch": 12,
+        "margin": 3,
+        "threshold": 5
+      },
+      "upserts": [
+        {
+          "id": "meiji-ink",
+          "label": "井梅工房铜绿底款",
+          "facts": {
+            "mark": "井梅",
+            "workshop": "well-plum",
+            "from_year": 1870,
+            "to_year": 1924,
+            "glaze": "green"
+          }
+        },
+        {
+          "id": "misc-sign",
+          "label": "井毎铜绿试印",
+          "facts": {
+            "mark": "井毎",
+            "workshop": "daily-trial",
+            "from_year": 1820,
+            "to_year": 1851,
+            "glaze": "green"
+          }
+        },
+        {
+          "id": "blue-series",
+          "label": "井梅钴蓝系列",
+          "facts": {
+            "mark": "井梅",
+            "workshop": "well-plum",
+            "from_year": 1890,
+            "to_year": 1930,
+            "glaze": "blue"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "revision": 1,
+      "created": true
+    }
+  },
+  {
+    "action": "prepare-segment",
+    "data": {
+      "key": "workbench",
+      "base_step": 0,
+      "rules": {
+        "confusions": {
+          "丼/井": 1,
+          "每/梅": 2
+        },
+        "mismatch": 12,
+        "margin": 3,
+        "threshold": 5
+      },
+      "upserts": [
+        {
+          "id": "meiji-ink",
+          "label": "井梅工房铜绿底款",
+          "facts": {
+            "mark": "井梅",
+            "workshop": "well-plum",
+            "from_year": 1870,
+            "to_year": 1924,
+            "glaze": "green"
+          }
+        },
+        {
+          "id": "misc-sign",
+          "label": "井毎铜绿试印",
+          "facts": {
+            "mark": "井毎",
+            "workshop": "daily-trial",
+            "from_year": 1820,
+            "to_year": 1851,
+            "glaze": "green"
+          }
+        },
+        {
+          "id": "blue-series",
+          "label": "井梅钴蓝系列",
+          "facts": {
+            "mark": "井梅",
+            "workshop": "well-plum",
+            "from_year": 1890,
+            "to_year": 1930,
+            "glaze": "blue"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "revision": 1,
+      "created": false
+    }
+  },
+  {
+    "action": "activate-segment",
+    "data": {
+      "key": "workbench",
+      "base_step": 0,
+      "revision": 1,
+      "cause": "base inventory reviewed"
+    },
+    "expect": {
+      "step": 1,
+      "changed": true
+    }
+  },
+  {
+    "action": "decode-makers-mark",
+    "data": {
+      "key": "workbench",
+      "time": 130,
+      "query": {
+        "cells": [
+          {
+            "井": 7
+          }
+        ],
+        "year": 1901,
+        "glaze": "green"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "decode-makers-mark",
+    "data": {
+      "key": "workbench",
+      "time": 130,
+      "query": {
+        "cells": [
+          {
+            "丼": 0,
+            "井": 4
+          },
+          {
+            "每": 0
+          }
+        ],
+        "year": 1901,
+        "glaze": "green"
+      }
+    },
+    "expect": {
+      "status": "accepted",
+      "results": [
+        {
+          "id": "meiji-ink",
+          "cost": 3,
+          "mark": "井梅",
+          "observed": "丼每",
+          "workshop": "well-plum"
+        }
+      ]
+    }
+  },
+  {
+    "action": "trace-maker-mark-cost",
+    "data": {
+      "key": "workbench",
+      "sample": "meiji-ink",
+      "cells": [
+        {
+          "丼": 0,
+          "井": 4
+        },
+        {
+          "每": 0
+        }
+      ]
+    },
+    "expect": {
+      "total": 3
+    }
+  },
+  {
+    "action": "issue-accession-attribution",
+    "data": {
+      "key": "workbench",
+      "time": 130,
+      "query": {
+        "cells": [
+          {
+            "丼": 0,
+            "井": 4
+          },
+          {
+            "每": 0
+          }
+        ],
+        "year": 1901,
+        "glaze": "green"
+      },
+      "ticket": "early-1",
+      "step": 1,
+      "candidate": "meiji-ink"
+    },
+    "expect": {
+      "created": true,
+      "candidate": "meiji-ink"
+    }
+  },
+  {
+    "action": "inspect-handoff",
+    "data": {
+      "ticket": "early-1",
+      "time": 130
+    },
+    "expect": {
+      "freshness": "current"
+    }
+  },
+  {
+    "action": "apply-notice",
+    "data": {
+      "key": "workbench",
+      "step": 1,
+      "target": "meiji-ink",
+      "sequence": 1,
+      "begin": 140,
+      "until": 170,
+      "mode": "contested",
+      "reason": "operator placed a temporary hold"
+    },
+    "expect": {
+      "sequence": 1
+    }
+  },
+  {
+    "action": "resolve-handoff",
+    "data": {
+      "ticket": "early-1",
+      "time": 145,
+      "decision": "entered",
+      "note": "operator reviewed"
+    },
+    "error": 409
+  },
+  {
+    "action": "apply-notice",
+    "data": {
+      "key": "workbench",
+      "step": 1,
+      "target": "meiji-ink",
+      "sequence": 2,
+      "begin": 146,
+      "until": 170,
+      "mode": "clear",
+      "reason": "operator placed a temporary hold"
+    },
+    "expect": {
+      "sequence": 2
+    }
+  },
+  {
+    "action": "decode-makers-mark",
+    "data": {
+      "key": "workbench",
+      "time": 150,
+      "query": {
+        "cells": [
+          {
+            "丼": 0,
+            "井": 4
+          },
+          {
+            "每": 0
+          }
+        ],
+        "year": 1901,
+        "glaze": "green"
+      }
+    },
+    "expect": {
+      "status": "accepted",
+      "results": [
+        {
+          "id": "meiji-ink",
+          "cost": 3,
+          "mark": "井梅",
+          "observed": "丼每",
+          "workshop": "well-plum"
+        }
+      ]
+    }
+  },
+  {
+    "action": "prepare-segment",
+    "data": {
+      "key": "workbench",
+      "base_step": 1,
+      "upserts": [
+        {
+          "id": "meiji-ink",
+          "label": "井梅工房铜绿底款（复核）",
+          "facts": {
+            "mark": "井梅",
+            "workshop": "well-plum",
+            "from_year": 1870,
+            "to_year": 1924,
+            "glaze": "green"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "revision": 2,
+      "created": true
+    }
+  },
+  {
+    "action": "activate-segment",
+    "data": {
+      "key": "workbench",
+      "base_step": 1,
+      "revision": 2,
+      "cause": "activate new compilation"
+    },
+    "expect": {
+      "step": 2
+    }
+  },
+  {
+    "action": "inspect-handoff",
+    "data": {
+      "ticket": "early-1",
+      "time": 150
+    },
+    "expect": {
+      "freshness": "segment_changed"
+    }
+  },
+  {
+    "action": "segment-diff",
+    "data": {
+      "key": "workbench",
+      "old": 1,
+      "new": 2
+    },
+    "expect": {
+      "updated": [
+        "meiji-ink"
+      ]
+    }
+  },
+  {
+    "action": "restore-segment",
+    "data": {
+      "key": "workbench",
+      "base_step": 2,
+      "revision": 1,
+      "cause": "revert compilation"
+    },
+    "expect": {
+      "step": 3,
+      "revision": 1
+    }
+  },
+  {
+    "action": "issue-accession-attribution",
+    "data": {
+      "key": "workbench",
+      "time": 151,
+      "query": {
+        "cells": [
+          {
+            "丼": 0,
+            "井": 4
+          },
+          {
+            "每": 0
+          }
+        ],
+        "year": 1901,
+        "glaze": "green"
+      },
+      "ticket": "latest-2",
+      "step": 3,
+      "candidate": "meiji-ink"
+    },
+    "expect": {
+      "created": true
+    }
+  },
+  {
+    "action": "resolve-handoff",
+    "data": {
+      "ticket": "latest-2",
+      "time": 152,
+      "decision": "entered",
+      "note": "operator reviewed"
+    },
+    "expect": {
+      "changed": true
+    }
+  },
+  {
+    "action": "handoff-totals",
+    "data": {
+      "key": "workbench",
+      "time": 153
+    },
+    "expect": {
+      "current_step": 3
+    }
+  }
+]
